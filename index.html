@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMESP Digital · Sistema de Ocorrências</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #e9edf2 0%, #f4f6f9 100%);
+            min-height: 100vh;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 50px rgba(0, 20, 50, 0.12), 0 10px 25px rgba(0, 32, 64, 0.08);
+            padding: 2rem 2rem 2.2rem;
+            border: 1px solid rgba(11, 43, 94, 0.12);
+        }
+
+        /* cabeçalho com brasão simbólico */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(11, 43, 94, 0.15);
+            padding-bottom: 1.2rem;
+        }
+
+        .logo-symbol {
+            background: #0B2B5E;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(11, 43, 94, 0.3);
+            background: radial-gradient(circle at 30% 30%, #1a3f6e, #0B2B5E);
+            letter-spacing: 1px;
+        }
+
+        .header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0B2B5E;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+        .header h2 span {
+            color: #8B1E1E;
+            font-weight: 600;
+            font-size: 1rem;
+            display: block;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* navegação tabs */
+        .tabs-nav {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(11, 43, 94, 0.04);
+            padding: 0.5rem;
+            border-radius: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: #f0f3f8;
+        }
+
+        .tab {
+            cursor: pointer;
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: none;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #2c3e50;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            letter-spacing: 0.3px;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .tab:hover {
+            background: #e6ecf5;
+            color: #0B2B5E;
+        }
+
+        .tab.active {
+            background: #0B2B5E;
+            color: white;
+            box-shadow: 0 10px 20px -8px rgba(11, 43, 94, 0.5);
+            font-weight: 600;
+            transform: translateY(-1px);
+        }
+
+        /* conteúdo */
+        .content {
+            display: none;
+            animation: fade 0.3s ease;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(11, 43, 94, 0.08);
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0.6;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0B2B5E;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 5px solid #8B1E1E;
+            padding-left: 1rem;
+        }
+
+        h4 {
+            font-weight: 700;
+            color: #1e3b5a;
+            margin: 1.2rem 0 0.8rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .grid-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        button {
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: white;
+            color: #0B2B5E;
+            border: 1.5px solid #dce3ed;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #f9fbfd;
+            letter-spacing: 0.2px;
+        }
+
+        button:hover {
+            background: #eef3fc;
+            border-color: #0B2B5E;
+            box-shadow: 0 4px 10px rgba(11, 43, 94, 0.1);
+            transform: scale(1.02);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-accent {
+            background: #0B2B5E;
+            color: white;
+            border: 1.5px solid #0B2B5E;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(11, 43, 94, 0.25);
+        }
+
+        .btn-accent:hover {
+            background: #123a72;
+            border-color: #123a72;
+        }
+
+        .btn-danger-light {
+            background: white;
+            color: #8B1E1E;
+            border-color: #f0d9d9;
+        }
+        .btn-danger-light:hover {
+            background: #fff5f5;
+            border-color: #8B1E1E;
+        }
+
+        .list-container {
+            background: #f7f9fd;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin: 0.8rem 0 1.5rem;
+            min-height: 45px;
+            border: 1px solid #edf1f9;
+            color: #1f2a44;
+            font-weight: 500;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .list-container div {
+            background: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f2;
+            color: #0B2B5E;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .dice-area {
+            margin-top: 2rem;
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border: 1px solid #e0e8f2;
+            background: #fbfdff;
+        }
+
+        #diceResult {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: #0B2B5E;
+            color: white;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            box-shadow: 0 8px 18px rgba(11, 43, 94, 0.3);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            max-width: 500px;
+        }
+
+        input {
+            padding: 0.9rem 1.3rem;
+            border-radius: 2.5rem;
+            border: 1.5px solid #dce3ed;
+            font-size: 0.95rem;
+            background: #f9fbfd;
+            transition: 0.2s;
+            outline: none;
+            color: #0B2B5E;
+            font-weight: 500;
+        }
+
+        input:focus {
+            border-color: #0B2B5E;
+            box-shadow: 0 0 0 3px rgba(11, 43, 94, 0.2);
+            background: white;
+        }
+
+        .footer-note {
+            margin-top: 1rem;
+            color: #5a6b7a;
+            font-size: 0.8rem;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo-symbol">⚔️</div>
+        <h2>PMESP Digital<span>Polícia Militar do Estado de São Paulo</span></h2>
+    </div>
+
+    <!-- TABS estilizadas -->
+    <div class="tabs-nav">
+        <button class="tab active" data-tab="0">📋 Painel Tático</button>
+        <button class="tab" data-tab="1">📑 Ocorrências</button>
+        <button class="tab" data-tab="2">📝 Formulário</button>
+    </div>
+
+    <!-- ABA 0: PAINEL -->
+    <div class="content active" id="tab0">
+        <h3>🔹 Painel de Inteligência</h3>
+
+        <div class="grid-buttons">
+            <button id="quickAddProcurado" class="btn-accent">➕ Adicionar Procurado</button>
+            <button id="quickAddTrafico">⚠️ Ponto de Tráfico</button>
+            <button id="quickAddRoubo" class="btn-danger-light">🗡️ Área de Roubo</button>
+        </div>
+
+        <h4>👤 Procurados</h4>
+        <div class="list-container" id="listaProcurados">Nenhum registro</div>
+
+        <h4>💊 Tráfico</h4>
+        <div class="list-container" id="listaTrafico">Nenhum ponto mapeado</div>
+
+        <h4>🚨 Roubo</h4>
+        <div class="list-container" id="listaRoubo">Nenhuma área crítica</div>
+
+        <div class="dice-area">
+            <span style="font-weight: 700; color: #0B2B5E;">🎲 Dado D6 operacional</span>
+            <div id="diceResult">?</div>
+            <button id="rollDiceBtn" style="background:#0B2B5E; color:white; border:none;">Rolar Dado</button>
+        </div>
+    </div>
+
+    <!-- ABA 1: OCORRÊNCIAS -->
+    <div class="content" id="tab1">
+        <h3>📋 Registro de Ocorrências</h3>
+        <div class="list-container" id="listaOcorrencias" style="min-height: 140px;">Nenhuma ocorrência lançada</div>
+        <div class="footer-note">Total: <span id="contadorOcorrencias">0</span> ocorrência(s)</div>
+    </div>
+
+    <!-- ABA 2: FORMULÁRIO -->
+    <div class="content" id="tab2">
+        <h3>📝 Nova Ocorrência</h3>
+        <form id="form">
+            <input type="text" id="missao" placeholder="⚡ Missão / Tipo (ex: Patrulhamento)" required>
+            <input type="text" id="local" placeholder="📍 Local (ex: Av. Paulista)" required>
+            <button type="submit" class="btn-accent" style="width: fit-content;">✅ Salvar Ocorrência</button>
+        </form>
+        <p style="margin-top: 1rem; color: #4a5c6e; font-size:0.9rem;">Preencha os campos para registrar no sistema.</p>
+    </div>
+</div>
+
+<script>
+    (function() {
+        /* ---------- DADOS ---------- */
+        let procurados = [];
+        let trafico = [];
+        let roubo = [];
+        let ocorrencias = [];
+
+        /* ---------- TABS ---------- */
+        const tabs = document.querySelectorAll(".tab");
+        const contents = document.querySelectorAll(".content");
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", function(e) {
+                tabs.forEach(t => t.classList.remove("active"));
+                contents.forEach(c => c.classList.remove("active"));
+
+                this.classList.add("active");
+                const tabId = this.dataset.tab;
+                const target = document.getElementById("tab" + tabId);
+                if (target) target.classList.add("active");
+            });
+        });
+
+        /* ---------- D6 ---------- */
+        document.getElementById("rollDiceBtn").addEventListener("click", () => {
+            const n = Math.floor(Math.random() * 6) + 1;
+            document.getElementById("diceResult").innerText = n;
+        });
+
+        /* ---------- BOTÕES RÁPIDOS ---------- */
+        document.getElementById("quickAddProcurado").addEventListener("click", () => {
+            const nome = prompt("Nome do procurado:");
+            if (nome && nome.trim() !== "") {
+                procurados.push(nome.trim());
+                atualizarInterface();
+            }
+        });
+
+        document.getElementById("quickAddTrafico").addEventListener("click", () => {
+            const area = prompt("Área de tráfico:");
+            if (area && area.trim() !== "") {
+                trafico.push(area.trim());
+                atualizarInterface();
+            }
+        });
+
+        document.getElementById("quickAddRoubo").addEventListener("click", () => {
+            const area = prompt("Área de roubo:");
+            if (area && area.trim() !== "") {
+                roubo.push(area.trim());
+                atualizarInterface();
+            }
+        });
+
+        /* ---------- FORMULÁRIO ---------- */
+        document.getElementById("form").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const missaoInput = document.getElementById("missao");
+            const localInput = document.getElementById("local");
+
+            const missao = missaoInput.value.trim();
+            const local = localInput.value.trim();
+
+            if (missao !== "" && local !== "") {
+                ocorrencias.push(missao + " - " + local);
+                document.getElementById("form").reset();
+                atualizarInterface();
+            } else {
+                alert("Preencha missão e local corretamente.");
+            }
+        });
+
+        /* ---------- ATUALIZAR UI ---------- */
+        function atualizarInterface() {
+            // Lista procurados
+            const divProc = document.getElementById("listaProcurados");
+            if (procurados.length === 0) {
+                divProc.innerHTML = "Nenhum procurado adicionado.";
+            } else {
+                divProc.innerHTML = procurados.map(p => `<div>🔹 ${p}</div>`).join("");
+            }
+
+            // Lista tráfico
+            const divTraf = document.getElementById("listaTrafico");
+            if (trafico.length === 0) {
+                divTraf.innerHTML = "Nenhum ponto de tráfico.";
+            } else {
+                divTraf.innerHTML = trafico.map(t => `<div>⚠️ ${t}</div>`).join("");
+            }
+
+            // Lista roubo
+            const divRoubo = document.getElementById("listaRoubo");
+            if (roubo.length === 0) {
+                divRoubo.innerHTML = "Nenhuma área de roubo.";
+            } else {
+                divRoubo.innerHTML = roubo.map(r => `<div>🗡️ ${r}</div>`).join("");
+            }
+
+            // Lista ocorrências
+            const divOcor = document.getElementById("listaOcorrencias");
+            const contadorSpan = document.getElementById("contadorOcorrencias");
+            if (ocorrencias.length === 0) {
+                divOcor.innerHTML = "Nenhuma ocorrência registrada.";
+                if (contadorSpan) contadorSpan.innerText = "0";
+            } else {
+                divOcor.innerHTML = ocorrencias.map((o, idx) => `<div>📌 ${o}</div>`).join("");
+                if (contadorSpan) contadorSpan.innerText = ocorrencias.length;
+            }
+        }
+
+        // Inicializa a interface com o estado vazio
+        atualizarInterface();
+
+        // Pequeno ajuste: clique no dado inicial exibe valor ? mesmo
+        document.getElementById("diceResult").innerText = "?";
+    })();
+</script>
+</body>
+</html>
